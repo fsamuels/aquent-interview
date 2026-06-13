@@ -16,6 +16,8 @@
 
   <!-- For Validation -->
   <mvc:annotation-driven />
+  <mvc:resources mapping="/css/**" location="/css/" />
+  <mvc:resources mapping="/js/**" location="/js/" />
 
   <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
     <property name="prefix"><value>/jsp/</value></property>

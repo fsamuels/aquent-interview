@@ -5,6 +5,7 @@
 <head>
 <title><jsp:invoke fragment="title"/></title>
 <link rel="stylesheet" type="text/css" media="all" href="${pageContext.request.contextPath}/css/contactmanager.css" />
+<script src="${pageContext.request.contextPath}/js/contactmanager.js" defer></script>
 </head>
 
 <body>

@@ -5,7 +5,7 @@
 <t:layout>
 	<jsp:attribute name="title">Delete Contact</jsp:attribute>
     <jsp:body>
-    	<form:form method="POST" modelAttribute="contact" action="${pageContext.request.contextPath}/delete/${contact.id}">
+    	<form:form method="POST" modelAttribute="contact" action="${pageContext.request.contextPath}/delete/${contact.id}" data-confirm-delete="Delete ${contact.firstName} ${contact.lastName}?">
 		
 			<p>You are about to delete the person: ${contact.firstName} ${contact.lastName}, are you sure?</p>
     	
