@@ -1,3 +1,495 @@
+/* ============================================================= *
+ *  ContactManager Pro - "The Skin" v2.0                          *
+ *  A maximalist, gradient-drenched, drop-shadowed celebration    *
+ *  of everything we loved about the web circa 2014.              *
+ * ============================================================= */
+
+* {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+html {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	padding: 0 0 40px 0;
+	min-height: 100%;
+	font-family: 'Lato', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	font-size: 15px;
+	color: #34495e;
+	/* The mandatory diagonal gradient background of 2014 */
+	background: #2c3e50;
+	background: -webkit-linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+	background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+	background-attachment: fixed;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* ----------------------------------------------------------------
+ *  HEADER — big, glossy, gradient hero bar
+ * ---------------------------------------------------------------- */
+.site-header {
+	position: relative;
+	overflow: hidden;
+	padding: 28px 20px 26px 20px;
+	text-align: center;
+	color: #fff;
+	background: #e67e22;
+	background: -webkit-linear-gradient(top, #f39c12 0%, #e67e22 100%);
+	background: linear-gradient(to bottom, #f39c12 0%, #e67e22 100%);
+	border-bottom: 4px solid #d35400;
+	-webkit-box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.header-inner {
+	position: relative;
+	z-index: 2;
+}
+
+/* the obligatory glossy sheen across the top half */
+.header-glare {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 50%;
+	z-index: 1;
+	background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+	background: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+	pointer-events: none;
+}
+
+.brand {
+	display: inline-block;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 38px;
+	font-weight: 700;
+	letter-spacing: 1px;
+	color: #fff;
+	text-decoration: none;
+	text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.brand .fa {
+	margin-right: 10px;
+	-webkit-animation: wobble 4s ease-in-out infinite;
+	animation: wobble 4s ease-in-out infinite;
+}
+
+.brand-text strong {
+	font-weight: 400;
+}
+
+.brand-badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 3px 8px;
+	font-family: 'Lato', sans-serif;
+	font-size: 12px;
+	font-weight: 900;
+	letter-spacing: 1px;
+	color: #c0392b;
+	background: #fff;
+	border-radius: 4px;
+	text-shadow: none;
+	vertical-align: super;
+	-webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tagline {
+	margin: 10px 0 0 0;
+	font-size: 15px;
+	font-style: italic;
+	font-weight: 300;
+	color: #fff;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.tagline .fa {
+	color: #fff176;
+}
+
+/* ----------------------------------------------------------------
+ *  PAGE + CARD — rounded white panel floating on the gradient
+ * ---------------------------------------------------------------- */
+.page {
+	max-width: 760px;
+	margin: 34px auto;
+	padding: 0 16px;
+}
+
+.card {
+	position: relative;
+	padding: 30px 34px 36px 34px;
+	background: #ffffff;
+	background: -webkit-linear-gradient(top, #ffffff 0%, #f4f7f9 100%);
+	background: linear-gradient(to bottom, #ffffff 0%, #f4f7f9 100%);
+	border: 1px solid #ffffff;
+	border-radius: 10px;
+	-webkit-box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	-webkit-animation: floatIn 0.5s ease both;
+	animation: floatIn 0.5s ease both;
+}
+
+h1 {
+	margin: 0 0 24px 0;
+	padding-bottom: 16px;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 28px;
+	font-weight: 700;
+	color: #2c3e50;
+	border-bottom: 3px solid #ecf0f1;
+	text-shadow: 0 1px 0 #fff;
+}
+
+h1 .fa {
+	margin-right: 12px;
+	color: #e67e22;
+}
+
+p {
+	line-height: 1.6;
+}
+
+/* ----------------------------------------------------------------
+ *  TABLES — striped, hover-highlighted, shadowed
+ * ---------------------------------------------------------------- */
+table {
+	width: 100%;
+	margin: 0 0 24px 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: 8px;
+	overflow: hidden;
+	-webkit-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+th {
+	padding: 12px 16px;
+	text-align: left;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+	color: #fff;
+	background: #34495e;
+	background: -webkit-linear-gradient(top, #3d566e 0%, #2c3e50 100%);
+	background: linear-gradient(to bottom, #3d566e 0%, #2c3e50 100%);
+	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+	border-bottom: 2px solid #1a252f;
+}
+
+td {
+	padding: 12px 16px;
+	border-bottom: 1px solid #e4e9ec;
+	background: #fff;
+}
+
+/* zebra striping, naturally */
+tr:nth-child(even) td {
+	background: #f3f6f8;
+}
+
+tbody tr:hover td,
+table tr:hover td {
+	background: #fdf3e3;
+	-webkit-transition: background 0.2s ease;
+	transition: background 0.2s ease;
+}
+
+/* On the create/edit form the table is a label/field grid */
+form table th {
+	width: 38%;
+	color: #fff;
+}
+
+/* ----------------------------------------------------------------
+ *  FORM FIELDS — inset, rounded, glow-on-focus
+ * ---------------------------------------------------------------- */
+label {
+	font-weight: 700;
+}
+
+input[type="text"],
+input[type="email"],
+input:not([type]) {
+	width: 100%;
+	padding: 9px 12px;
+	font-family: inherit;
+	font-size: 15px;
+	color: #34495e;
+	background: #fff;
+	border: 1px solid #c8d0d4;
+	border-radius: 5px;
+	-webkit-box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+	-webkit-transition: border-color 0.25s ease, box-shadow 0.25s ease;
+	transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input:not([type]):focus {
+	outline: none;
+	border-color: #4ca1af;
+	-webkit-box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08), 0 0 8px rgba(76, 161, 175, 0.6);
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08), 0 0 8px rgba(76, 161, 175, 0.6);
+}
+
+/* ----------------------------------------------------------------
+ *  BUTTONS — the glossiest gradient buttons known to mankind
+ * ---------------------------------------------------------------- */
+input[type="submit"],
+.btn {
+	display: inline-block;
+	padding: 11px 22px;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.5px;
+	color: #fff !important;
+	text-decoration: none;
+	text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	background: #27ae60;
+	background: -webkit-linear-gradient(top, #2ecc71 0%, #27ae60 100%);
+	background: linear-gradient(to bottom, #2ecc71 0%, #27ae60 100%);
+	-webkit-box-shadow: 0 4px 0 #1e8449, 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+	box-shadow: 0 4px 0 #1e8449, 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+	-webkit-transition: all 0.12s ease;
+	transition: all 0.12s ease;
+}
+
+input[type="submit"]:hover,
+.btn:hover {
+	-webkit-transform: translateY(-1px);
+	transform: translateY(-1px);
+	-webkit-box-shadow: 0 5px 0 #1e8449, 0 8px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+	box-shadow: 0 5px 0 #1e8449, 0 8px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* the satisfying "press down" of every 2014 button */
+input[type="submit"]:active,
+.btn:active {
+	-webkit-transform: translateY(3px);
+	transform: translateY(3px);
+	-webkit-box-shadow: 0 1px 0 #1e8449, 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+	box-shadow: 0 1px 0 #1e8449, 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* colour variations */
+.btn-primary {
+	background: -webkit-linear-gradient(top, #3498db 0%, #2980b9 100%);
+	background: linear-gradient(to bottom, #3498db 0%, #2980b9 100%);
+	-webkit-box-shadow: 0 4px 0 #1f618d, 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+	box-shadow: 0 4px 0 #1f618d, 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.btn-primary:hover { box-shadow: 0 5px 0 #1f618d, 0 8px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.btn-primary:active { box-shadow: 0 1px 0 #1f618d, 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+
+.btn-warning {
+	background: -webkit-linear-gradient(top, #f39c12 0%, #e67e22 100%);
+	background: linear-gradient(to bottom, #f39c12 0%, #e67e22 100%);
+	-webkit-box-shadow: 0 4px 0 #b9770e, 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+	box-shadow: 0 4px 0 #b9770e, 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.btn-warning:hover { box-shadow: 0 5px 0 #b9770e, 0 8px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.btn-warning:active { box-shadow: 0 1px 0 #b9770e, 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+
+.btn-danger {
+	background: -webkit-linear-gradient(top, #e74c3c 0%, #c0392b 100%);
+	background: linear-gradient(to bottom, #e74c3c 0%, #c0392b 100%);
+	-webkit-box-shadow: 0 4px 0 #922b21, 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+	box-shadow: 0 4px 0 #922b21, 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.btn-danger:hover { box-shadow: 0 5px 0 #922b21, 0 8px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.btn-danger:active { box-shadow: 0 1px 0 #922b21, 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+
+.btn-ghost {
+	color: #7f8c8d !important;
+	text-shadow: none;
+	background: -webkit-linear-gradient(top, #ffffff 0%, #ecf0f1 100%);
+	background: linear-gradient(to bottom, #ffffff 0%, #ecf0f1 100%);
+	border: 1px solid #cdd5d8;
+	-webkit-box-shadow: 0 3px 0 #bdc3c7, 0 5px 10px rgba(0, 0, 0, 0.15);
+	box-shadow: 0 3px 0 #bdc3c7, 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+.btn-ghost:hover { box-shadow: 0 4px 0 #bdc3c7, 0 7px 14px rgba(0, 0, 0, 0.2); }
+.btn-ghost:active { box-shadow: 0 1px 0 #bdc3c7, 0 2px 4px rgba(0, 0, 0, 0.15); }
+
+.btn .fa { margin-right: 7px; }
+
+/* small action buttons that live inside table rows */
+.btn-sm {
+	padding: 6px 12px;
+	font-size: 12px;
+}
+
+.actions {
+	white-space: nowrap;
+}
+
+.actions .btn + .btn {
+	margin-left: 6px;
+}
+
+.toolbar {
+	margin-top: 8px;
+	text-align: right;
+}
+
+.form-actions {
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 3px solid #ecf0f1;
+}
+
+.form-actions .btn,
+.form-actions input[type="submit"] {
+	margin-right: 8px;
+}
+
+/* ----------------------------------------------------------------
+ *  ALERTS / EMPTY STATE / ERRORS
+ * ---------------------------------------------------------------- */
 .error {
-	color: red;
+	display: inline-block;
+	margin-left: 8px;
+	color: #c0392b;
+	font-weight: 700;
+}
+
+.error:before {
+	font-family: FontAwesome;
+	content: "\f071"; /* fa-exclamation-triangle */
+	margin-right: 5px;
+}
+
+.empty-state {
+	text-align: center;
+	padding: 50px 20px;
+	color: #95a5a6;
+}
+
+.empty-state .fa {
+	font-size: 64px;
+	color: #bdc3c7;
+	margin-bottom: 16px;
+	-webkit-animation: pulse 2.5s ease-in-out infinite;
+	animation: pulse 2.5s ease-in-out infinite;
+}
+
+.empty-state p {
+	font-size: 18px;
+	margin: 6px 0 0 0;
+}
+
+.confirm-box {
+	text-align: center;
+	padding: 16px 0 8px 0;
+}
+
+.confirm-box .fa-warning,
+.confirm-box .fa-exclamation-triangle {
+	font-size: 60px;
+	color: #e74c3c;
+	margin-bottom: 14px;
+	-webkit-animation: pulse 1.6s ease-in-out infinite;
+	animation: pulse 1.6s ease-in-out infinite;
+}
+
+.confirm-box .lead {
+	font-size: 19px;
+	color: #2c3e50;
+}
+
+.confirm-box .lead strong {
+	color: #c0392b;
+}
+
+/* ----------------------------------------------------------------
+ *  FOOTER
+ * ---------------------------------------------------------------- */
+.site-footer {
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 20px 16px;
+	text-align: center;
+	color: rgba(255, 255, 255, 0.85);
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+	font-size: 13px;
+}
+
+.site-footer .fa-heart { color: #e74c3c; }
+.site-footer .fa-html5 { color: #e67e22; }
+
+.badges {
+	margin-top: 8px;
+}
+
+.footer-badge {
+	display: inline-block;
+	margin: 4px 5px;
+	padding: 5px 12px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #fff;
+	background: rgba(0, 0, 0, 0.25);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 20px;
+}
+
+.footer-badge .fa { color: #2ecc71; margin-right: 5px; }
+
+/* ----------------------------------------------------------------
+ *  ANIMATIONS — because of course
+ * ---------------------------------------------------------------- */
+@-webkit-keyframes floatIn {
+	from { opacity: 0; -webkit-transform: translateY(20px); }
+	to { opacity: 1; -webkit-transform: translateY(0); }
+}
+@keyframes floatIn {
+	from { opacity: 0; transform: translateY(20px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@-webkit-keyframes wobble {
+	0%, 100% { -webkit-transform: rotate(0deg); }
+	25% { -webkit-transform: rotate(-8deg); }
+	75% { -webkit-transform: rotate(8deg); }
+}
+@keyframes wobble {
+	0%, 100% { transform: rotate(0deg); }
+	25% { transform: rotate(-8deg); }
+	75% { transform: rotate(8deg); }
+}
+
+@-webkit-keyframes pulse {
+	0%, 100% { -webkit-transform: scale(1); opacity: 1; }
+	50% { -webkit-transform: scale(1.12); opacity: 0.75; }
+}
+@keyframes pulse {
+	0%, 100% { transform: scale(1); opacity: 1; }
+	50% { transform: scale(1.12); opacity: 0.75; }
+}
+
+/* ----------------------------------------------------------------
+ *  RESPONSIVE — "mobile ready" was a selling point
+ * ---------------------------------------------------------------- */
+@media (max-width: 600px) {
+	.brand { font-size: 28px; }
+	.card { padding: 22px 18px 26px 18px; }
+	th, td { padding: 9px 10px; }
+	.actions .btn { display: block; margin: 4px 0 0 0; }
 }
