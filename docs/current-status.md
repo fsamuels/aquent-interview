@@ -33,17 +33,30 @@ None actively in code. The work below is identified but not yet started — see
   `ContactDAOImpl` build SQL by string concatenation instead of binding the `id`.
 - **No transactions** — create and update perform two writes each with no
   transaction; a partial failure leaves orphaned/inconsistent rows (TODOs in code).
-- **Hardcoded DB credentials** — connection settings are committed in
-  `contactmanager-dispatcher-servlet.xml`.
+- **Hardcoded DB config** — datasource settings (incl. the optional PostgreSQL
+  credentials) are committed in `contactmanager-dispatcher-servlet.xml`, not
+  externalized.
 - **No automated tests.**
-- **Manual schema setup** — `contactmanager.sql` must be applied by hand; no
-  migration tooling.
+- **No migration tooling** — H2 auto-loads `schema.sql`; the PostgreSQL path still
+  requires applying `contactmanager.sql` by hand.
 - **Aging descriptors** — Servlet 2.4 `web.xml` and `javax.*` namespace limit the
   runtime to Jakarta EE 8–era containers.
 
 ## Recent major changes
 
-From the latest modernization pass (Codex):
+Embedded-database pass (2026-06-13):
+
+- Added an embedded in-memory **H2** database as the default datasource so the app
+  runs with no external database. Schema and seed data load on startup from
+  `src/main/resources/schema.sql` and `data.sql`.
+- Kept PostgreSQL as an opt-in alternative (commented `DriverManagerDataSource`
+  bean in the dispatcher config).
+- Replaced PostgreSQL-only `INSERT ... RETURNING id` in `ContactDAOImpl.create()`
+  with a Spring `KeyHolder`, which works on both H2 and PostgreSQL.
+- Verified end-to-end on H2: list/seed, create, and soft-delete all work; static
+  assets return `200`.
+
+From the prior modernization pass (Codex):
 
 - Updated the Maven stack in [`pom.xml`](../contactmanager/pom.xml): Java 17 target,
   Spring 5.3.39, modern compiler/WAR plugins, PostgreSQL JDBC 42.7.7, embedded

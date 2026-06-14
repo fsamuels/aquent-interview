@@ -18,9 +18,11 @@ grouped by horizon and roughly ordered by priority within each group. See
 ## Short-term goals
 
 - **Schema migrations** — adopt Flyway or Liquibase so schema is versioned and
-  applied automatically instead of running `contactmanager.sql` by hand.
-- **Local dev database** — provide a Docker Compose PostgreSQL service for a
-  one-command local environment.
+  applied automatically, and to keep the H2 `schema.sql` and the PostgreSQL
+  `contactmanager.sql` from diverging.
+- **Local PostgreSQL parity** — provide a Docker Compose PostgreSQL service so the
+  optional PostgreSQL path is also one command (the default H2 path already needs
+  no setup).
 - **Test foundation** — add unit tests for the service/DAO layers and at least one
   controller/integration test; wire a `src/test` source tree.
 - **Add a `.gitignore`** — exclude `target/` and IDE/Eclipse metadata that is

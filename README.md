@@ -23,7 +23,7 @@ The application code lives in the [`contactmanager/`](contactmanager/) Maven mod
 | Framework   | Spring MVC + Spring JDBC 5.3.39 |
 | Validation  | Hibernate Validator 6.2.5 (Bean Validation 2.0, `javax.validation`) |
 | Views       | JSP + JSTL 1.2, custom `layout.tag` |
-| Persistence | Spring `JdbcTemplate` over PostgreSQL (JDBC driver 42.7.7) |
+| Persistence | Spring `JdbcTemplate`; embedded H2 by default (PostgreSQL driver 42.7.7 available) |
 | Packaging   | WAR (Servlet 2.4 `web.xml`) |
 | Dev server  | Embedded Jetty 10 (`jetty-maven-plugin`) on port 8081 |
 | Build       | Maven |
@@ -34,30 +34,27 @@ The application code lives in the [`contactmanager/`](contactmanager/) Maven mod
 
 ## Local development setup
 
-Prerequisites: JDK 17, Maven, and a running PostgreSQL instance.
+Prerequisites: **JDK 17 and Maven only.** No external database is required.
 
-1. Create a database (the app expects one named `contactmanager`):
+By default the app uses an **embedded, in-memory H2 database**. On startup Spring
+runs [`schema.sql`](contactmanager/src/main/resources/schema.sql) and seeds a few
+sample contacts from [`data.sql`](contactmanager/src/main/resources/data.sql), so
+the app is ready to use immediately. The data resets every time the app restarts.
 
-   ```sql
-   CREATE DATABASE contactmanager;
-   ```
+### Using PostgreSQL instead (optional)
 
-2. Load the schema:
+To run against PostgreSQL, edit
+[`contactmanager-dispatcher-servlet.xml`](contactmanager/src/main/webapp/WEB-INF/contactmanager-dispatcher-servlet.xml):
+comment out the `jdbc:embedded-database` bean and enable the commented
+`DriverManagerDataSource` bean below it. Then create a `contactmanager` database
+and load the schema:
 
-   ```bash
-   psql -d contactmanager -f contactmanager/contactmanager.sql
-   ```
+```bash
+createdb contactmanager
+psql -d contactmanager -f contactmanager/contactmanager.sql
+```
 
-3. Configure the database connection. The connection details are currently
-   hardcoded in
-   [`contactmanager-dispatcher-servlet.xml`](contactmanager/src/main/webapp/WEB-INF/contactmanager-dispatcher-servlet.xml).
-   The defaults are:
-
-   - URL: `jdbc:postgresql://localhost:5432/contactmanager`
-   - Username: `postgres`
-   - Password: `postgres`
-
-   Update the `dataSource` bean to match your local PostgreSQL credentials.
+Adjust the URL/username/password in the bean to match your PostgreSQL instance.
 
 ## Build and run
 
@@ -87,9 +84,11 @@ a test foundation is a near-term goal — see [docs/roadmap.md](docs/roadmap.md)
 
 ## Important configuration
 
-- **Database connection** — hardcoded in the Spring XML config
+- **Database** — defaults to embedded in-memory H2 (schema/seed auto-loaded);
+  PostgreSQL is an opt-in alternative. Both are configured in the Spring XML config
   ([`contactmanager-dispatcher-servlet.xml`](contactmanager/src/main/webapp/WEB-INF/contactmanager-dispatcher-servlet.xml)).
-  Not yet externalized to environment variables or a properties file.
+  Connection settings are not yet externalized to environment variables or a
+  properties file.
 - **Dev server port / context path** — `jetty.http.port` (default `8081`) and
   the `/contactmanager` context path are set in
   [`pom.xml`](contactmanager/pom.xml).
@@ -105,7 +104,7 @@ a test foundation is a near-term goal — see [docs/roadmap.md](docs/roadmap.md)
 ├── docs/                             # Architecture, status, and roadmap docs
 └── contactmanager/                   # Maven module (the application)
     ├── pom.xml
-    ├── contactmanager.sql            # PostgreSQL schema
+    ├── contactmanager.sql            # Original PostgreSQL schema (pg_dump)
     ├── AQUENT...Spec...pdf           # Original 2014 interview spec
     ├── specification email.txt       # Original assignment email
     └── src/main/
@@ -115,6 +114,7 @@ a test foundation is a near-term goal — see [docs/roadmap.md](docs/roadmap.md)
         │   ├── dao/                  # Data access (JdbcTemplate)
         │   ├── jdbc/                 # RowMapper / ResultSetExtractor
         │   └── domain/               # Contact model
+        ├── resources/                # H2 schema.sql + data.sql (auto-loaded)
         └── webapp/
             ├── WEB-INF/
             │   ├── web.xml

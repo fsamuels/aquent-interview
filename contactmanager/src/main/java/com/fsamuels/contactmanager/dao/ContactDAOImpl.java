@@ -1,11 +1,14 @@
 package com.fsamuels.contactmanager.dao;
 
+import java.sql.PreparedStatement;
 import java.util.List;
 
 import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 
 import com.fsamuels.contactmanager.domain.Contact;
 import com.fsamuels.contactmanager.jdbc.ContactRowMapper;
@@ -32,14 +35,23 @@ public class ContactDAOImpl implements ContactDAO {
 	 */
 	public void create(Contact contact) {
 		JdbcTemplate template = new JdbcTemplate(dataSource);
-		
-		int addressId = template.queryForObject("INSERT INTO address (address1, city, state, zip) VALUES (?,?,?,?) RETURNING id",
-									new Object[]{ contact.getAddress1(), contact.getCity(), contact.getState(), contact.getZipCode() },
-									Integer.class);
-		
+
+		KeyHolder keyHolder = new GeneratedKeyHolder();
+		template.update(connection -> {
+			PreparedStatement ps = connection.prepareStatement(
+					"INSERT INTO address (address1, city, state, zip) VALUES (?,?,?,?)",
+					new String[]{ "id" });
+			ps.setString(1, contact.getAddress1());
+			ps.setString(2, contact.getCity());
+			ps.setString(3, contact.getState());
+			ps.setString(4, contact.getZipCode());
+			return ps;
+		}, keyHolder);
+		int addressId = keyHolder.getKey().intValue();
+
 		template.update("INSERT INTO person (first_name, last_name, email, address_id, status_id) VALUES (?,?,?,?,?)",
 				new Object[]{ contact.getFirstName(), contact.getLastName(), contact.getEmail(), addressId, STATUS_ACTIVE });
-		
+
 	}
 
 	/**

@@ -53,14 +53,19 @@ Defined by `@RequestMapping` annotations in `ContactController`:
 - A `Contact` is a denormalized view of one `person` joined to its `address`.
 - **Soft delete**: `status_id` distinguishes active (`1`) from deleted (`2`).
   Delete flips the status; it does not remove rows. All reads filter to active.
-- Create inserts the `address` first (`RETURNING id`) then the `person`.
+- Create inserts the `address` first (retrieving the generated id via a Spring
+  `KeyHolder`) then the `person`.
 
 ## External integrations
 
-- **PostgreSQL** is the only external dependency, reached through a
-  `DriverManagerDataSource` (JDBC driver 42.7.7). Connection details are
-  hardcoded in
+- **Database.** By default the app runs an **embedded in-memory H2** database
+  (`jdbc:embedded-database`), which loads `schema.sql` and `data.sql` from the
+  classpath on startup — no external service required. **PostgreSQL** (via
+  `DriverManagerDataSource`, JDBC driver 42.7.7) is an opt-in alternative,
+  configured as a commented bean in
   [`contactmanager-dispatcher-servlet.xml`](../contactmanager/src/main/webapp/WEB-INF/contactmanager-dispatcher-servlet.xml).
+- The DAO SQL is kept portable across both engines: `create()` uses a Spring
+  `KeyHolder` for the generated key rather than PostgreSQL's `RETURNING`.
 - No other network services, message queues, caches, or third-party APIs.
 
 ## Deployment architecture
@@ -88,9 +93,9 @@ Defined by `@RequestMapping` annotations in `ContactController`:
 
 - Tied to the `javax.*` namespace and Servlet 2.4 descriptor; bound to
   Spring 5.x until the Jakarta migration is undertaken.
-- PostgreSQL-specific SQL (`RETURNING id`).
 - Single-address-per-contact data model.
-- Database schema must be provisioned manually before the app runs.
+- The optional PostgreSQL path requires the schema to be provisioned manually
+  (`contactmanager.sql`) before the app runs; the default H2 path is automatic.
 
 ## Known architectural debt
 
