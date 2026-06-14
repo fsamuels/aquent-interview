@@ -7,6 +7,8 @@ supported library versions.
 
 The application code lives in the [`contactmanager/`](contactmanager/) Maven module.
 
+![Contact list view](docs/images/contact-list.png)
+
 ## Key features
 
 - List all active contacts.
