@@ -14,6 +14,8 @@ The application code lives in the [`contactmanager/`](contactmanager/) Maven mod
 - Server-side form validation (name, email, address, two-letter state, 5-digit ZIP).
 - Soft deletes — deleting a contact flags it inactive rather than removing the row.
 - Delete confirmation prompt in the browser.
+- Styled, unapologetically circa-2014 UI — gradient hero header, glossy buttons,
+  Font Awesome icons, Google web fonts, striped/hover tables, and CSS animations.
 
 ## Technology stack
 
@@ -23,6 +25,7 @@ The application code lives in the [`contactmanager/`](contactmanager/) Maven mod
 | Framework   | Spring MVC + Spring JDBC 5.3.39 |
 | Validation  | Hibernate Validator 6.2.5 (Bean Validation 2.0, `javax.validation`) |
 | Views       | JSP + JSTL 1.2, custom `layout.tag` |
+| Styling     | Hand-written CSS3 (gradients, shadows, keyframe animations); Font Awesome 4.2 + Google Fonts via CDN |
 | Persistence | Spring `JdbcTemplate`; embedded H2 by default (PostgreSQL driver 42.7.7 available) |
 | Packaging   | WAR (Servlet 2.4 `web.xml`) |
 | Dev server  | Embedded Jetty 10 (`jetty-maven-plugin`) on port 8081 |

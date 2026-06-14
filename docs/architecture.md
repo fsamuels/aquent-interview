@@ -19,7 +19,7 @@ The entire application is the Maven module under [`contactmanager/`](../contactm
 | Mapping | `ContactRowMapper`, `ContactExtractor` | Translate a JDBC `ResultSet` row into a `Contact`. |
 | Domain | `Contact` | Plain model object carrying Bean Validation annotations. Flattens `person` + `address` into one form-friendly object. |
 | Views | `index.jsp`, `create.jsp`, `delete.jsp`, `layout.tag` | JSP/JSTL presentation. `create.jsp` is reused for both create and edit. |
-| Static assets | `css/contactmanager.css`, `js/contactmanager.js` | Error styling and the delete-confirmation prompt. |
+| Static assets | `css/contactmanager.css`, `js/contactmanager.js` | Full circa-2014 visual theme (gradients, shadows, Font Awesome icons, web fonts, CSS animations) and the delete-confirmation prompt. |
 
 ### Routing
 
@@ -66,6 +66,10 @@ Defined by `@RequestMapping` annotations in `ContactController`:
   [`contactmanager-dispatcher-servlet.xml`](../contactmanager/src/main/webapp/WEB-INF/contactmanager-dispatcher-servlet.xml).
 - The DAO SQL is kept portable across both engines: `create()` uses a Spring
   `KeyHolder` for the generated key rather than PostgreSQL's `RETURNING`.
+- **Front-end CDNs.** `layout.tag` pulls Font Awesome 4.2 and Google Fonts
+  (Lato, Montserrat) from public CDNs for the themed UI. These are presentational
+  only; with the CDNs unreachable the app still functions (icons/custom fonts
+  degrade to system defaults).
 - No other network services, message queues, caches, or third-party APIs.
 
 ## Deployment architecture

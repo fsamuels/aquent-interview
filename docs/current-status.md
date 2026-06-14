@@ -19,6 +19,9 @@ several correctness/security fixes are still outstanding.
 - Reused create/edit form view.
 - Static CSS and JS served via Spring MVC resource mappings; delete-confirmation
   prompt in the browser.
+- Full circa-2014 visual theme across all views: gradient hero header/footer,
+  glossy gradient buttons, Font Awesome icons, Google web fonts, striped/hover
+  tables, focus glows, and CSS keyframe animations.
 - Builds with `mvn package`; runs locally with `mvn jetty:run` (embedded Jetty 10,
   port 8081).
 
@@ -43,6 +46,18 @@ None actively in code. The work below is identified but not yet started — see
   runtime to Jakarta EE 8–era containers.
 
 ## Recent major changes
+
+UI theming pass (2026-06-13):
+
+- Replaced the 3-line stub stylesheet with a full circa-2014 theme in
+  `contactmanager.css`: diagonal gradient background, glossy gradient hero
+  header/footer, card layout, glossy 3D buttons (with color variants and a
+  press animation), inset focus-glow form fields, and striped/hover tables.
+- Added Font Awesome 4.2 and Google Fonts (Lato, Montserrat) via CDN in
+  `layout.tag`, plus a branded header bar and footer chrome shared by all pages.
+- Added icons, button classes, and an empty-state to `index.jsp`; labelled,
+  icon-prefixed fields to `create.jsp`; and a styled confirmation panel to
+  `delete.jsp`. Behavior (routes, validation, delete confirm) is unchanged.
 
 Embedded-database pass (2026-06-13):
 
